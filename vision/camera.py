@@ -71,6 +71,19 @@ class CameraSource:
 
             if not self.cap.isOpened():
                 logger.error(f"Failed to open camera source: {self.source}")
+                # Fallback to test_image.jpg if webcam fails (e.g., on cloud hosting like Render)
+                fallback_path = Path(__file__).parent.parent / "test_image.jpg"
+                if self.source_type == "webcam" and fallback_path.exists():
+                    logger.warning(f"Webcam {self.source} not available. Falling back to test image: {fallback_path}")
+                    self.source = str(fallback_path)
+                    self.source_type = "image"
+                    self._cached_image = cv2.imread(str(self.source))
+                    if self._cached_image is not None:
+                        self.is_open = True
+                        h, w = self._cached_image.shape[:2]
+                        logger.info(f"Fallback image source loaded: {self.source} ({w}x{h})")
+                        return True
+
                 self.is_open = False
                 return False
 
