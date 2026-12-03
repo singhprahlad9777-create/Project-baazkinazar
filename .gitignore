@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+source/
+
+# Environment / secrets
+.env
+.streamlit/secrets.toml
+
+# Database (created on first run)
+data/*.db
+data/*.db-*
+
+# Evidence frames
+evidence/*.jpg
+evidence/*.png
+!evidence/.gitkeep
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.kilo/
+.pytest_cache/
+
+# Training outputs (weights already copied to models/)
+runs/
+
+# Datasets — not needed to run the project
+*.zip
+*.yolov8/
+cctv.v4i.yolov8/
+fire-detection.v1i.yolov8/
+person fall.v33i.yolov8/
+Fall Detection.v4-resized640_aug3x-accurate.yolov8/
+PPE detection.v1i.yolov8/
+
+# Extra weights (runtime models are listed below)
+*.pt
+!yolov8n.pt
+!models/ppe_best.pt
+
+# Local media and notes not required to run
+*.pdf
+bus.jpg
+test_ppe.py
+test_ppe_annotation.jpg

@@ -1,0 +1,22 @@
+[client]
+showErrorDetails = false
+toolbarMode = "minimal"
+
+[logger]
+level = "info"
+
+[server]
+port = 8501
+enableXsrfProtection = true
+enableCORS = false
+allowRunOnSave = false
+maxUploadSize = 200
+maxMessageSize = 200
+
+[theme]
+base = "dark"
+primaryColor = "#f59e0b"
+backgroundColor = "#0f1419"
+secondaryBackgroundColor = "#1a2332"
+textColor = "#e8eaed"
+font = "sans serif"
