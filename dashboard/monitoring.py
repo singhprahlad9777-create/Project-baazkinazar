@@ -69,7 +69,7 @@ def render_monitoring(monitoring_service, api_base: str = ""):
         if frame is not None:
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             # Reduce image size slightly and enforce aspect ratio to stop layout jumping
-            frame_placeholder.image(rgb, channels="RGB", use_container_width=True)
+            frame_placeholder.image(rgb, channels="RGB", use_column_width=True)
         else:
             frame_placeholder.warning("Waiting for frames...")
 

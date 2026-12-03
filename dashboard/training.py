@@ -152,10 +152,10 @@ def render_training_page(project_root: Path):
         col_a, col_b = st.columns(2)
         with col_a:
             if labels_jpg.exists():
-                st.image(str(labels_jpg), caption="Dataset Class Distribution", use_container_width=True)
+                st.image(str(labels_jpg), caption="Dataset Class Distribution", use_column_width=True)
         with col_b:
             if results_png.exists():
-                st.image(str(results_png), caption="Training Results", use_container_width=True)
+                st.image(str(results_png), caption="Training Results", use_column_width=True)
 
     # Show final summary if training is complete
     if is_complete and df is not None and len(df) > 0:

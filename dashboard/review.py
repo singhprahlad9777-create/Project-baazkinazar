@@ -38,7 +38,7 @@ def render_review(event_service):
     st.markdown(f"**Description:** {event.description}")
 
     if event.evidence_path and Path(event.evidence_path).exists():
-        st.image(event.evidence_path, caption="Evidence Frame", use_container_width=True)
+        st.image(event.evidence_path, caption="Evidence Frame", use_column_width=True)
     else:
         st.caption("No evidence frame available")
 

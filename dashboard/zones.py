@@ -51,7 +51,7 @@ def render_zones_page(monitoring_service):
             st.markdown("#### Live Zone Map Preview")
             # Generate preview frame (640x480) with zone polygons
             preview_img = _generate_zone_preview(zones, monitoring_service)
-            st.image(preview_img, channels="RGB", use_container_width=True, caption="Calibrated Camera Field of View (640x480)")
+            st.image(preview_img, channels="RGB", use_column_width=True, caption="Calibrated Camera Field of View (640x480)")
 
         with c_right:
             st.markdown("#### Configured Perimeters")
